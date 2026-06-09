@@ -1,0 +1,40 @@
+/*
+ * maintenance-responsive.css
+ * Tambahkan import ini ke file CSS global / index.css Anda,
+ * atau paste langsung ke dalam stylesheet utama.
+ *
+ * Breakpoint mobile: ≤ 640px
+ */
+
+/* ── Visibility helpers ── */
+@media (max-width: 640px) {
+  .hide-mobile  { display: none !important; }
+  .hide-xs      { display: none !important; }
+}
+
+@media (min-width: 641px) {
+  .show-mobile  { display: none !important; }
+}
+
+/* ── Responsive grid2: single column on mobile ── */
+@media (max-width: 480px) {
+  .grid2 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── StatCards: 2 per row on small screens ── */
+@media (max-width: 600px) {
+  /* Flex-wrap already handles this via minWidth:140 on StatCard */
+  .fc.flex-wrap > .card {
+    min-width: calc(50% - 8px);
+  }
+}
+
+/* ── Tab buttons: shrink on very small screens ── */
+@media (max-width: 380px) {
+  .btn.btn-sm.btn-pill {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+}

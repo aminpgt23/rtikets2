@@ -1,0 +1,79 @@
+/* ============================================================
+   login.css  —  global CSS untuk LoginPage & ResetPasswordPage
+   Import di main.jsx / App.jsx: import './styles/login.css'
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Input focus ring custom ── */
+input:focus {
+  outline: none;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* ── Pattern lock SVG lines ── */
+.pattern-line {
+  stroke: #6366f1;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: none;
+}
+
+/* ── Fingerprint button hover ── */
+.fp-btn:hover {
+  background: #e0e7ff !important;
+  border-color: #a5b4fc !important;
+  transform: scale(1.04);
+}
+.fp-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Primary button hover ── */
+.btn-primary:hover:not(:disabled) {
+  background: #4338ca !important;
+}
+.btn-primary:active:not(:disabled) {
+  background: #3730a3 !important;
+}
+
+/* ── Card entrance animation ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-animate {
+  animation: slideUp .35s ease both;
+}
+
+/* ── Mobile responsive ── */
+@media (max-width: 480px) {
+  .auth-card-body {
+    padding: 20px 20px 24px !important;
+  }
+  .auth-tab-bar {
+    font-size: 11px !important;
+  }
+  .fp-btn {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .pattern-container {
+    width: 210px !important;
+    height: 210px !important;
+  }
+}
+
+/* ── Scrollbar thin ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }

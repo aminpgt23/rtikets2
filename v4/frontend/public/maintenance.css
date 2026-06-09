@@ -1,0 +1,25 @@
+/*
+ * maintenance.css
+ * Import di global CSS atau index.css:
+ *   @import './maintenance.css';
+ */
+
+/* ── Responsive helpers ─────────────────────────────────────── */
+.maint-desktop-only { display: block; }
+.maint-mobile-only  { display: none;  }
+
+@media (max-width: 640px) {
+  .maint-desktop-only { display: none !important; }
+  .maint-mobile-only  { display: block !important; }
+  .maint-tab-label    { display: none; }
+
+  /* grid2 → single col on mobile */
+  .grid2 { grid-template-columns: 1fr !important; }
+
+  /* stat cards: 2 per row */
+  .fc.flex-wrap > .card { min-width: calc(50% - 8px); }
+}
+
+@media (max-width: 400px) {
+  .btn.btn-sm.btn-pill { padding: 5px 10px; font-size: 0.73rem; }
+}
